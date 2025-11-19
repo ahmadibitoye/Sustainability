@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="75b65bf08395fa109964f796feaad315" label="Action Notes" max_length="40" name="x_1326469_sustaina_notes" type="collection">
+        <element attributes="encode_utf8=false" label="Action" mandatory="true" max_length="32" name="action" reference="x_1326469_sustaina_action" type="reference"/>
+        <element choice="1" default="update" label="Note Type" max_length="40" name="note_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Milestone" sequence="1" value="milestone"/>
+                <element inactive_on_update="false" label="Issue" sequence="2" value="issue"/>
+                <element inactive_on_update="false" label="Resolution" sequence="3" value="resolution"/>
+                <element inactive_on_update="false" label="Update" sequence="0" value="update"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" display="true" label="Note" mandatory="true" max_length="4000" name="note" type="string"/>
+        <element attributes="encode_utf8=false" default="javascript:gs.getUserID();" label="Author" mandatory="true" max_length="32" name="author" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:gs.nowDateTime();" label="Created On" max_length="40" name="created_on" read_only="true" type="glide_date_time"/>
+        <index name="index">
+            <element name="action"/>
+        </index>
+        <index name="index2">
+            <element name="author"/>
+        </index>
+    </element>
+</database>

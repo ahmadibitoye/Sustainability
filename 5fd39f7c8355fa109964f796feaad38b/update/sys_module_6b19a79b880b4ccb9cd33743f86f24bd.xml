@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs, GlideDateTime } from '@servicenow/glide'
+
+/**
+ * Updates action overdue status and completion dates
+ * @param {GlideRecord} current - Current action record
+ * @param {GlideRecord} previous - Previous action record
+ */
+export function updateActionStatus(current, previous) {
+    const currentStatus = current.getValue('status');
+    const previousStatus = previous ? previous.getValue('status') : '';
+    
+    // Set completion date when status changes to completed
+    if (currentStatus === 'completed' && previousStatus !== 'completed') {
+        current.setValue('completed_date', gs.nowDateTime());
+        if (current.getValue('is_overdue') === 'true') {
+            current.setValue('is_overdue', false);
+        }
+    }
+    
+    // Clear completion date when status changes from completed to something else
+    if (currentStatus !== 'completed' && previousStatus === 'completed') {
+        current.setValue('completed_date', '');
+    }
+    
+    // Check if action is overdue (only for non-completed actions)
+    if (currentStatus !== 'completed' && current.getValue('due_date')) {
+        const dueDate = new GlideDateTime(current.getValue('due_date'));
+        const today = new GlideDateTime();
+        
+        if (dueDate.before(today)) {
+            current.setValue('is_overdue', true);
+        }
+    }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/src/server/business-rules/updateActionStatus.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-16 19:53:11</sys_created_on>
+        <sys_id>6b19a79b880b4ccb9cd33743f86f24bd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/src/server/business-rules/updateActionStatus.js</sys_name>
+        <sys_package display_value="Sustainabili" source="x_1326469_sustaina">5fd39f7c8355fa109964f796feaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Sustainabili">5fd39f7c8355fa109964f796feaad38b</sys_scope>
+        <sys_update_name>sys_module_6b19a79b880b4ccb9cd33743f86f24bd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-16 19:53:11</sys_updated_on>
+    </sys_module>
+</record_update>

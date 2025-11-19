@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="9db61bf08395fa109964f796feaad306" label="Sustainability Initiative" max_length="40" name="x_1326469_sustaina_initiative" type="collection">
+        <element attributes="edge_encryption_enabled=true" display="true" label="Title" mandatory="true" max_length="200" name="title" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Target Completion Date" max_length="40" name="target_completion" type="glide_date"/>
+        <element default="0" label="Completed Actions" max_length="40" name="completed_actions" read_only="true" type="integer"/>
+        <element attributes="encode_utf8=false" default="javascript:gs.getUserID();" label="Owner" mandatory="true" max_length="32" name="owner" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Description" max_length="4000" name="description" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Actual Completion Date" max_length="40" name="actual_completion" type="glide_date"/>
+        <element choice="1" default="draft" label="Status" mandatory="true" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cancelled" sequence="3" value="cancelled"/>
+                <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
+                <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Completed" sequence="2" value="completed"/>
+            </choice>
+        </element>
+        <element attributes="encode_utf8=false" label="Category" max_length="32" name="category" reference="x_1326469_sustaina_category" type="reference"/>
+        <element default="0" label="Progress Percentage" max_length="40" name="progress_percentage" read_only="true" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" type="string"/>
+        <element choice="1" default="medium" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="0" value="high"/>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="2" value="low"/>
+            </choice>
+        </element>
+        <element default="0" label="Total Actions" max_length="40" name="total_actions" read_only="true" type="integer"/>
+        <index name="index">
+            <element name="category"/>
+        </index>
+        <index name="index2">
+            <element name="owner"/>
+        </index>
+    </element>
+</database>

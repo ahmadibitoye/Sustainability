@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs, GlideRecord } from '@servicenow/glide'
+
+/**
+ * Calculates progress percentage for an initiative based on completed actions
+ * @param {GlideRecord} current - Current action record
+ * @param {GlideRecord} previous - Previous action record
+ */
+export function calculateInitiativeProgress(current, previous) {
+    if (!current.initiative) {
+        return;
+    }
+    
+    const initiativeId = current.initiative.toString();
+    
+    // Query all actions for this initiative
+    const actionGr = new GlideRecord('x_1326469_sustaina_action');
+    actionGr.addQuery('initiative', initiativeId);
+    actionGr.query();
+    
+    let totalActions = 0;
+    let completedActions = 0;
+    
+    while (actionGr.next()) {
+        totalActions++;
+        if (actionGr.getValue('status') === 'completed') {
+            completedActions++;
+        }
+    }
+    
+    // Calculate progress percentage
+    const progressPercentage = totalActions > 0 ? Math.round((completedActions / totalActions) * 100) : 0;
+    
+    // Update the initiative record
+    const initiativeGr = new GlideRecord('x_1326469_sustaina_initiative');
+    if (initiativeGr.get(initiativeId)) {
+        initiativeGr.setValue('total_actions', totalActions);
+        initiativeGr.setValue('completed_actions', completedActions);
+        initiativeGr.setValue('progress_percentage', progressPercentage);
+        
+        // Auto-complete initiative if all actions are completed
+        if (totalActions > 0 && completedActions === totalActions && initiativeGr.getValue('status') !== 'completed') {
+            initiativeGr.setValue('status', 'completed');
+            initiativeGr.setValue('actual_completion', gs.nowDateTime());
+        }
+        
+        initiativeGr.update();
+    }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/src/server/business-rules/calculateInitiativeProgress.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-16 19:53:11</sys_created_on>
+        <sys_id>f2d9da8242634c5baeff116ebdb43d83</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/src/server/business-rules/calculateInitiativeProgress.js</sys_name>
+        <sys_package display_value="Sustainabili" source="x_1326469_sustaina">5fd39f7c8355fa109964f796feaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Sustainabili">5fd39f7c8355fa109964f796feaad38b</sys_scope>
+        <sys_update_name>sys_module_f2d9da8242634c5baeff116ebdb43d83</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-16 19:53:11</sys_updated_on>
+    </sys_module>
+</record_update>

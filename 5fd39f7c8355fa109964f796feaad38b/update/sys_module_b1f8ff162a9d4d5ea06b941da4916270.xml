@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "name": "x-1326469-sustainabili",
+  "version": "1.0.0",
+  "description": "[BUILD AGENT GENERATED]:  A comprehensive application for tracking sustainability initiatives, actions, and progress with built-in collaboration, reporting, and gamification features to drive environmental impact across the organization.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "now-sdk build",
+    "deploy": "now-sdk install",
+    "transform": "now-sdk transform",
+    "types": "now-sdk dependencies"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@servicenow/sdk": "4.0.2",
+    "@servicenow/glide": "26.0.1",
+    "eslint": "8.50.0",
+    "@servicenow/eslint-plugin-sdk-app-plugin": "4.0.2"
+  }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/package.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-16 19:53:11</sys_created_on>
+        <sys_id>b1f8ff162a9d4d5ea06b941da4916270</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/package.json</sys_name>
+        <sys_package display_value="Sustainabili" source="x_1326469_sustaina">5fd39f7c8355fa109964f796feaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Sustainabili">5fd39f7c8355fa109964f796feaad38b</sys_scope>
+        <sys_update_name>sys_module_b1f8ff162a9d4d5ea06b941da4916270</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-16 19:53:11</sys_updated_on>
+    </sys_module>
+</record_update>

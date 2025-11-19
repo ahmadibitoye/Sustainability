@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:da1f8490-6d5a-4663-9002-a4564bbfceed",
+  "metadata": {
+    "timestamp": "2025-11-16T20:22:26.156Z",
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "4.0.2",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "x-1326469-sustainabili",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/x-1326469-sustainabili@1.0.0?sys_scope_id=5fd39f7c8355fa109964f796feaad38b",
+      "description": "[BUILD AGENT GENERATED]:  A comprehensive application for tracking sustainability initiatives, actions, and progress with built-in collaboration, reporting, and gamification features to drive environmental impact across the organization.",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNLICENSED"
+          }
+        }
+      ],
+      "purl": "pkg:servicenow/x-1326469-sustainabili@1.0.0?sys_scope_id=5fd39f7c8355fa109964f796feaad38b"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/x-1326469-sustainabili@1.0.0?sys_scope_id=5fd39f7c8355fa109964f796feaad38b"
+    }
+  ]
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/bom.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-16 19:53:11</sys_created_on>
+        <sys_id>c3e23d76ebd049d7aa32da3f0ac43977</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1326469_sustaina/x-1326469-sustainabili/1.0.0/bom.json</sys_name>
+        <sys_package display_value="Sustainabili" source="x_1326469_sustaina">5fd39f7c8355fa109964f796feaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Sustainabili">5fd39f7c8355fa109964f796feaad38b</sys_scope>
+        <sys_update_name>sys_module_c3e23d76ebd049d7aa32da3f0ac43977</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-16 19:53:11</sys_updated_on>
+    </sys_module>
+</record_update>
